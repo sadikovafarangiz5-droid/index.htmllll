@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LemonWares – Premium Web Hosting</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #c8102e;
+    --black: #0f0f0f;
+    --white: #ffffff;
+    --gray: #f7f7f7;
+    --muted: #777;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'DM Sans', sans-serif; color: var(--black); background: #fff; overflow-x: hidden; }
+
+  /* ── NAV ── */
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 60px; border-bottom: 1px solid #eee;
+    position: sticky; top: 0; background: #fff; z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,.04);
+  }
+  .logo { display: flex; align-items: center; gap: 8px; text-decoration: none; }
+  .logo-mark {
+    width: 40px; height: 40px; background: var(--red); border-radius: 5px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .logo-mark svg { width: 26px; height: 26px; }
+  .logo-text { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 17px; color: var(--black); }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: #444; font-size: 14px; font-weight: 500;
+    padding-bottom: 3px; transition: color .2s;
+  }
+  .nav-links a.active { color: var(--red); border-bottom: 2px solid var(--red); }
+  .nav-links a:hover { color: var(--red); }
+  .nav-right { display: flex; align-items: center; gap: 20px; font-size: 14px; }
+  .nav-right a { text-decoration: none; color: #444; font-weight: 500; }
+  .nav-phone { display: flex; align-items: center; gap: 6px; color: var(--red) !important; font-weight: 600 !important; }
+
+  /* ── HERO ── */
+  .hero {
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; padding: 60px 60px 50px; gap: 40px;
+  }
+  .service-tabs { display: flex; gap: 18px; margin-bottom: 18px; }
+  .service-tabs span {
+    font-size: 14px; cursor: pointer; color: var(--muted);
+    padding-bottom: 3px; transition: color .2s;
+  }
+  .service-tabs span.active { color: var(--red); border-bottom: 2px solid var(--red); font-weight: 600; }
+  .hero h1 { font-family: 'Syne', sans-serif; font-size: clamp(34px, 4.5vw, 54px); line-height: 1.1; margin-bottom: 18px; }
+  .hero p { color: var(--muted); font-size: 15px; line-height: 1.65; max-width: 400px; margin-bottom: 34px; }
+  .hero-btns { display: flex; gap: 12px; }
+  .btn-red {
+    background: var(--red); color: #fff; border: none; padding: 13px 26px;
+    font-size: 14px; font-weight: 600; cursor: pointer; border-radius: 5px;
+    font-family: 'DM Sans', sans-serif; transition: background .2s, transform .15s;
+  }
+  .btn-red:hover { background: #a2001e; transform: translateY(-1px); }
+  .btn-border {
+    background: transparent; color: var(--black); border: 1.5px solid #bbb;
+    padding: 13px 26px; font-size: 14px; font-weight: 600; cursor: pointer;
+    border-radius: 5px; font-family: 'DM Sans', sans-serif; transition: border-color .2s, transform .15s;
+  }
+  .btn-border:hover { border-color: var(--black); transform: translateY(-1px); }
+
+  /* Hero image */
+  .hero-image-wrap { position: relative; }
+  .hero-image-wrap img {
+    width: 100%; max-width: 440px; height: 340px; object-fit: cover;
+    border-radius: 6px; display: block;
+  }
+  .tri { position: absolute; width: 0; height: 0; }
+  .tri-tr {
+    top: -8px; right: -8px;
+    border-left: 34px solid transparent;
+    border-bottom: 34px solid var(--red);
+    transform: rotate(180deg);
+  }
+  .tri-bl {
+    bottom: -8px; left: 60px;
+    border-left: 34px solid transparent;
+    border-bottom: 34px solid var(--red);
+  }
+
+  /* ── CLOUD / PARTNER LOGOS ── */
+  .cloud-section {
+    display: grid; grid-template-columns: 1fr 1.3fr;
+    align-items: center; padding: 50px 60px; gap: 60px; background: #fff;
+  }
+  .cloud-section h2 { font-family: 'Syne', sans-serif; font-size: clamp(26px, 3vw, 40px); margin-bottom: 14px; }
+  .cloud-section p { color: var(--muted); font-size: 15px; line-height: 1.7; }
+  .logos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .logo-badge {
+    background: #fff; border: 1px solid #e8e8e8; border-radius: 10px;
+    padding: 18px 16px; display: flex; align-items: center; justify-content: center;
+    min-height: 68px; box-shadow: 0 2px 8px rgba(0,0,0,.04);
+    transition: box-shadow .2s, transform .15s; cursor: pointer;
+  }
+  .logo-badge:hover { box-shadow: 0 8px 24px rgba(0,0,0,.1); transform: translateY(-2px); }
+  .logo-badge svg { max-height: 30px; width: 100%; }
+
+  /* ── FEATURES ── */
+  .features {
+    display: grid; grid-template-columns: repeat(4,1fr);
+    gap: 20px; padding: 60px 60px; background: #fafafa;
+  }
+  .feature-card { text-align: center; padding: 24px 16px; }
+  .feature-icon {
+    width: 62px; height: 62px; background: #fff0f2; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 16px;
+  }
+  .feature-icon svg { width: 26px; height: 26px; }
+  .feature-card h3 { font-family: 'Syne', sans-serif; font-size: 15px; margin-bottom: 10px; }
+  .feature-card p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  /* ── PRICING ── */
+  .pricing { padding: 70px 60px; text-align: center; }
+  .pricing h2 { font-family: 'Syne', sans-serif; font-size: clamp(26px, 4vw, 44px); margin-bottom: 10px; }
+  .pricing > p { color: var(--muted); font-size: 15px; margin-bottom: 32px; }
+
+  .toggle-row { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 28px; font-size: 15px; font-weight: 500; }
+  .toggle-wrap { position: relative; width: 52px; height: 28px; cursor: pointer; }
+  .toggle-wrap input { display: none; }
+  .tog-track { position: absolute; inset: 0; background: #ccc; border-radius: 999px; transition: background .3s; }
+  .toggle-wrap input:checked + .tog-track { background: var(--red); }
+  .tog-thumb {
+    position: absolute; top: 3px; left: 3px; width: 22px; height: 22px;
+    background: #fff; border-radius: 50%; box-shadow: 0 1px 4px rgba(0,0,0,.2);
+    transition: transform .3s; pointer-events: none;
+  }
+  .toggle-wrap input:checked ~ .tog-thumb { transform: translateX(24px); }
+  .badge-yellow { background: #fffde7; color: #d97706; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; border: 1px solid #d97706; }
+
+  .plan-tabs { display: flex; justify-content: center; border-bottom: 2px solid #eee; margin-bottom: 28px; }
+  .plan-tab {
+    padding: 10px 44px; font-size: 15px; font-weight: 600; cursor: pointer;
+    color: var(--muted); border-bottom: 3px solid transparent; margin-bottom: -2px;
+    transition: color .2s, border-color .2s;
+  }
+  .plan-tab.active { color: var(--black); border-bottom-color: var(--red); }
+
+  .plan-cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; max-width: 880px; margin: 0 auto; }
+  .plan-card {
+    border: 1.5px solid #eee; border-radius: 12px; padding: 30px 22px 26px;
+    text-align: left; transition: box-shadow .2s, border-color .2s, transform .2s; background: #fff;
+  }
+  .plan-card:hover { box-shadow: 0 12px 36px rgba(0,0,0,.1); border-color: var(--red); transform: translateY(-4px); }
+  .plan-card h3 { font-family: 'Syne', sans-serif; font-size: 20px; margin-bottom: 8px; }
+  .plan-desc { font-size: 13px; color: var(--muted); margin-bottom: 18px; line-height: 1.5; }
+  .plan-price { font-family: 'Syne', sans-serif; font-size: 36px; font-weight: 800; margin-bottom: 2px; }
+  .plan-price span { font-size: 14px; font-weight: 400; color: var(--muted); }
+  .btn-choose {
+    display: block; width: 100%; margin-top: 22px; padding: 12px;
+    text-align: center; border: 1.5px solid var(--black); border-radius: 6px;
+    font-size: 14px; font-weight: 600; background: transparent; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; transition: background .2s, color .2s, border-color .2s;
+  }
+  .btn-choose:hover { background: var(--red); color: #fff; border-color: var(--red); }
+
+  /* ── FADE ANIMATION ── */
+  .fade-up { opacity: 0; transform: translateY(22px); transition: opacity .55s ease, transform .55s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 14px 20px; }
+    .hero, .cloud-section, .features { padding: 36px 20px; }
+    .hero, .cloud-section { grid-template-columns: 1fr; }
+    .hero-image-wrap { display: none; }
+    .features { grid-template-columns: repeat(2,1fr); }
+    .plan-cards { grid-template-columns: 1fr; max-width: 340px; }
+    .logos-grid { grid-template-columns: repeat(3,1fr); }
+    .pricing { padding: 48px 20px; }
+  }
+  @media (max-width: 520px) {
+    .nav-links { display: none; }
+  }
+
+  /* ── PLAN FEATURES LIST ── */
+  .plan-features { list-style: none; margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .plan-features li { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #333; }
+  .plan-features li svg { flex-shrink: 0; color: var(--red); }
+  .plan-features li.highlight { font-weight: 600; color: var(--black); }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials { padding: 70px 60px; background: #fff; }
+  .testi-header { display: flex; align-items: flex-start; gap: 40px; margin-bottom: 44px; }
+  .big-quote { font-size: 90px; font-family: Georgia, serif; color: #f0c0c5; line-height: .8; flex-shrink: 0; user-select: none; }
+  .testi-heading h2 { font-family: 'Syne', sans-serif; font-size: clamp(26px, 3.5vw, 40px); line-height: 1.2; margin-bottom: 8px; }
+  .testi-heading p { color: var(--muted); font-size: 15px; }
+  .testi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .testi-card {
+    border: 1px solid #eee; border-radius: 12px; padding: 28px 24px;
+    background: #fff; box-shadow: 0 2px 12px rgba(0,0,0,.04);
+    transition: box-shadow .2s, transform .2s;
+  }
+  .testi-card:hover { box-shadow: 0 8px 28px rgba(0,0,0,.09); transform: translateY(-3px); }
+  .testi-logo-row { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+  .testi-logo-box {
+    border: 1.5px solid #ddd; border-radius: 6px; padding: 6px 10px;
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 13px;
+    letter-spacing: .04em; color: var(--black);
+  }
+  .testi-logo-sub { font-size: 11px; color: var(--muted); }
+  .testi-quote-icon { color: #f0c0c5; font-size: 28px; font-family: Georgia, serif; line-height: 1; margin-bottom: 10px; }
+  .testi-card p { font-size: 14px; line-height: 1.65; color: #333; margin-bottom: 16px; }
+  .testi-name { font-weight: 700; font-size: 14px; margin-bottom: 2px; }
+  .testi-role { font-size: 12px; color: var(--muted); }
+
+  /* ── CLIENT LOGOS ── */
+  .clients { padding: 60px 60px; display: grid; grid-template-columns: 1fr 1.4fr; align-items: center; gap: 50px; }
+  .clients-left h2 { font-family: 'Syne', sans-serif; font-size: clamp(26px,3.5vw,42px); line-height: 1.15; margin-bottom: 14px; }
+  .clients-left p { color: var(--muted); font-size: 15px; line-height: 1.65; }
+  .clients-logos { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+  .client-logo {
+    border: 1px solid #e5e5e5; border-radius: 8px; padding: 16px 14px;
+    display: flex; align-items: center; justify-content: center; min-height: 60px;
+    transition: box-shadow .2s, transform .15s; background: #fff;
+  }
+  .client-logo:hover { box-shadow: 0 6px 20px rgba(0,0,0,.08); transform: translateY(-2px); }
+  .client-logo svg { max-height: 28px; width: 100%; }
+
+  /* ── CTA BANNER ── */
+  .cta-banner {
+    position: relative; background: #f0f2f5; margin: 0 40px 60px;
+    border-radius: 16px; padding: 70px 40px; text-align: center;
+    overflow: hidden;
+  }
+  .cta-banner h2 { font-family: 'Syne', sans-serif; font-size: clamp(28px,4vw,48px); line-height: 1.15; margin-bottom: 30px; }
+  .btn-whatsapp {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--red); color: #fff; border: none;
+    padding: 14px 28px; font-size: 15px; font-weight: 600;
+    border-radius: 6px; cursor: pointer; font-family: 'DM Sans', sans-serif;
+    transition: background .2s, transform .15s;
+  }
+  .btn-whatsapp:hover { background: #a2001e; transform: translateY(-1px); }
+  /* corner triangles */
+  .cta-tri { position: absolute; width: 0; height: 0; }
+  .cta-tri-tl { top: 20px; left: 20px; border-right: 30px solid transparent; border-bottom: 30px solid var(--red); }
+  .cta-tri-tr { top: 20px; right: 20px; border-left: 30px solid transparent; border-bottom: 30px solid var(--red); }
+  .cta-tri-br { bottom: 20px; right: 20px; border-left: 30px solid transparent; border-top: 30px solid var(--red); }
+  .cta-tri-bl { bottom: 20px; left: 20px; border-right: 30px solid transparent; border-top: 30px solid var(--red); }
+
+  @media (max-width: 900px) {
+    .testimonials, .clients { padding: 40px 20px; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .clients { grid-template-columns: 1fr; }
+    .clients-logos { grid-template-columns: repeat(3,1fr); }
+    .cta-banner { margin: 0 16px 40px; padding: 50px 20px; }
+    .testi-header { flex-direction: column; gap: 10px; }
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--red);
+    color: #fff;
+    padding: 60px 60px 0;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr 1fr 0.7fr;
+    gap: 40px;
+    padding-bottom: 50px;
+  }
+  /* Brand column */
+  .footer-brand {}
+  .footer-logo {
+    display: flex; align-items: center; gap: 6px;
+    margin-bottom: 18px; text-decoration: none;
+  }
+  .footer-logo-icon {
+    width: 54px; height: 48px;
+  }
+  .footer-logo-label {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: 11px; letter-spacing: 3px;
+    color: #fff; text-transform: uppercase; opacity: .85;
+  }
+  .footer-desc {
+    font-size: 14px; line-height: 1.7;
+    color: rgba(255,255,255,.75); max-width: 260px;
+  }
+  /* Link columns */
+  .footer-col h4 {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: 14px; margin-bottom: 20px; color: #fff;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+  .footer-col ul li a {
+    text-decoration: none; color: rgba(255,255,255,.75);
+    font-size: 14px; transition: color .2s;
+  }
+  .footer-col ul li a:hover { color: #fff; }
+  /* Bottom bar */
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.2);
+    padding: 20px 0;
+    font-size: 14px; color: rgba(255,255,255,.75);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .footer-bottom .heart {
+    color: #fff; font-size: 16px; display: inline-block;
+    animation: heartbeat 1.4s ease infinite;
+  }
+  @keyframes heartbeat {
+    0%,100% { transform: scale(1); }
+    14%      { transform: scale(1.3); }
+    28%      { transform: scale(1); }
+    42%      { transform: scale(1.2); }
+    56%      { transform: scale(1); }
+  }
+
+  @media (max-width: 900px) {
+    footer { padding: 40px 20px 0; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 30px; }
+    .footer-brand { grid-column: 1 / -1; }
+  }
+  @media (max-width: 520px) {
+    .footer-top { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#">
+    <div class="logo-mark">
+      <!-- triple chevron / G mark -->
+      <svg viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 4L9 13L20 22" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M14 4L3 13L14 22" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/>
+      </svg>
+    </div>
+    <span class="logo-text">LemonWares</span>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#" class="active">Our Services</a></li>
+    <li><a href="#">About</a></li>
+    <li><a href="#">Blog&amp;News</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+
+  <div class="nav-right">
+    <a href="#">Account</a>
+    <a href="tel:+2349067322844" class="nav-phone">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <path d="M22 16.92v3a2 2 0 01-2.18 2A19.86 19.86 0 013.09 4.18 2 2 0 015.09 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L9.09 9.91a16 16 0 006.99 7l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/>
+      </svg>
+      +2349067322844
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="fade-up">
+    <div class="service-tabs">
+      <span class="active">Hosting</span>
+      <span>Domain</span>
+      <span>SEO</span>
+      <span>Email</span>
+    </div>
+    <h1>Premium Web Hosting for Your Website</h1>
+    <p>Blazing fast web hosting for individuals and businesses of all sizes backed by 24×7×365 Support.</p>
+    <div class="hero-btns">
+      <button class="btn-red">Create an Account</button>
+      <button class="btn-border">Choose your plan</button>
+    </div>
+  </div>
+
+  <div class="hero-image-wrap fade-up" style="transition-delay:.15s">
+    <img src="./6c35d5af331a283b4ea245be1c3ad16b05baef8a (1).jpg" alt="Person working on laptop">
+    <div class="tri tri-tr"></div>
+    <div class="tri tri-bl"></div>
+  </div>
+</section>
+
+<!-- CLOUD + LOGOS -->
+<section class="cloud-section fade-up">
+  <div>
+    <h2>True Cloud Web Hosting</h2>
+    <p>All of the hosting packages we offer are deployed instantly on our SSD powered cloud. We don't use dedicated servers that operate on single pieces of hardware. Our entire infrastructure is built to be reliable, secure, and scalable.</p>
+  </div>
+  <div class="logos-grid">
+
+    <!-- cPanel -->
+    <div class="logo-badge" title="cPanel">
+      <svg viewBox="0 0 90 30" xmlns="http://www.w3.org/2000/svg">
+        <text y="24" font-family="'DM Sans',sans-serif" font-weight="700" font-size="24" fill="#f97316">cPanel</text>
+      </svg>
+    </div>
+
+    <!-- Imunify360 -->
+    <div class="logo-badge" title="Imunify360">
+      <svg viewBox="0 0 108 30" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2L20 6.5V14Q20 20 12 23Q4 20 4 14V6.5Z" fill="#16a34a"/>
+        <path d="M9 12l2.5 2.5L15 9" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <text x="26" y="21" font-family="'DM Sans',sans-serif" font-weight="700" font-size="11" fill="#333">Imunify360</text>
+      </svg>
+    </div>
+
+    <!-- LiteSpeed -->
+    <div class="logo-badge" title="LiteSpeed">
+      <svg viewBox="0 0 108 30" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="4,26 13,4 22,26" fill="#6366f1"/>
+        <polygon points="8,26 17,4 26,26" fill="#a5b4fc" opacity=".5"/>
+        <text x="30" y="21" font-family="'DM Sans',sans-serif" font-weight="700" font-size="11" fill="#6366f1">LITESPEED</text>
+      </svg>
+    </div>
+
+    <!-- Softaculous -->
+    <div class="logo-badge" title="Softaculous">
+      <svg viewBox="0 0 110 30" xmlns="http://www.w3.org/2000/svg">
+        <text y="22" font-family="Georgia,serif" font-style="italic" font-size="18" fill="#1d4ed8">Softaculous</text>
+      </svg>
+    </div>
+
+    <!-- WordPress -->
+    <div class="logo-badge" title="WordPress">
+      <svg viewBox="0 0 108 30" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="14" cy="15" r="12" fill="#21759b"/>
+        <text x="6" y="20" font-family="Georgia,serif" font-size="14" fill="#fff" font-weight="700">W</text>
+        <text x="30" y="20" font-family="'DM Sans',sans-serif" font-weight="700" font-size="12" fill="#21759b">WordPress</text>
+      </svg>
+    </div>
+
+    <!-- Cloudflare -->
+    <div class="logo-badge" title="Cloudflare">
+      <svg viewBox="0 0 108 30" xmlns="http://www.w3.org/2000/svg">
+        <!-- cloud shape -->
+        <ellipse cx="14" cy="19" rx="12" ry="7" fill="#f97316" opacity=".25"/>
+        <ellipse cx="10" cy="17" rx="8" ry="7" fill="#f97316" opacity=".4"/>
+        <ellipse cx="14" cy="14" rx="7" ry="7" fill="#f97316" opacity=".6"/>
+        <text x="30" y="20" font-family="'DM Sans',sans-serif" font-weight="700" font-size="11" fill="#ea580c">CLOUDFLARE</text>
+      </svg>
+    </div>
+
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+  <div class="feature-card fade-up">
+    <div class="feature-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#c8102e" stroke-width="2" stroke-linecap="round">
+        <circle cx="12" cy="12" r="10"/>
+        <polyline points="12 6 12 12 16 14"/>
+      </svg>
+    </div>
+    <h3>99.9% Uptime</h3>
+    <p>We keep your web build online 24x7x365. Downtime costs you visitors, reputation, and rankings.</p>
+  </div>
+  <div class="feature-card fade-up" style="transition-delay:.08s">
+    <div class="feature-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#c8102e" stroke-width="2" stroke-linecap="round">
+        <path d="M18 10h-1.26A8 8 0 104 16h14a4 4 0 000-8z"/>
+        <polyline points="13 14 11 18 13 18 11 22"/>
+      </svg>
+    </div>
+    <h3>Blazing Fast Web Hosting</h3>
+    <p>We keep your web build online 24x7x365. Downtime costs you visitors, reputation, and rankings.</p>
+  </div>
+  <div class="feature-card fade-up" style="transition-delay:.16s">
+    <div class="feature-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#c8102e" stroke-width="2" stroke-linecap="round">
+        <path d="M12 2L4 5v6c0 5.25 3.5 10.15 8 11.5C16.5 21.15 20 16.25 20 11V5z"/>
+        <polyline points="9 12 11 14 15 10"/>
+      </svg>
+    </div>
+    <h3>Free SSL Certificates</h3>
+    <p>We keep your web build online 24x7x365. Downtime costs you visitors, reputation, and rankings.</p>
+  </div>
+  <div class="feature-card fade-up" style="transition-delay:.24s">
+    <div class="feature-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#c8102e" stroke-width="2" stroke-linecap="round">
+        <path d="M3 18v-6a9 9 0 0118 0v6"/>
+        <path d="M21 19a2 2 0 01-2 2H5a2 2 0 01-2-2v-1a2 2 0 012-2h14a2 2 0 012 2z"/>
+      </svg>
+    </div>
+    <h3>24x7 Friendly Support</h3>
+    <p>We keep your web build online 24x7x365. Downtime costs you visitors, reputation, and rankings.</p>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing">
+  <h2 class="fade-up">Ready to get started with<br>Lemon Wares?</h2>
+  <p class="fade-up" style="transition-delay:.1s">Choose the package that suits you</p>
+
+  <div class="toggle-row fade-up" style="transition-delay:.15s">
+    <span>Monthly</span>
+    <label class="toggle-wrap">
+      <input type="checkbox" id="billingToggle" checked>
+      <div class="tog-track"></div>
+      <div class="tog-thumb"></div>
+    </label>
+    <span>Yearly</span>
+    <span class="badge-yellow">20% discount</span>
+  </div>
+
+  <div class="plan-tabs">
+    <div class="plan-tab active" data-tab="basic">Basic</div>
+    <div class="plan-tab" data-tab="premium">Premium</div>
+  </div>
+
+  <div class="plan-cards" id="basicPlans">
+    <div class="plan-card fade-up">
+      <h3>Starter</h3>
+      <p class="plan-desc">Ideal for individuals and small personal websites.</p>
+      <div class="plan-price" data-monthly="2.80" data-yearly="2.24">$2.80 <span>Per month</span></div>
+      <ul class="plan-features">
+        <li class="highlight"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>2GB SSD</li>
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>10GB Bandwidth</li>
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>15 Email Accounts</li>
+        <li class="highlight"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Unlimited Database</li>
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>4 Subdomains</li>
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>1 Parked Domain</li>
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>2 Websites</li>
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Free SSL</li>
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Softaculous</li>
+      </ul>
+      <button class="btn-choose">Choose this Plan</button>
+    </div>
+    <div class="plan-card fade-up" style="transition-delay:.08s">
+      <h3>Standard</h3>
+      <p class="plan-desc">Great for growing blogs and small business sites.</p>
+      <div class="plan-price" data-monthly="4.20" data-yearly="3.36">$4.20 <span>Per month</span></div>
+      <ul class="plan-features">
+        <li class="highlight"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>2GB SSD</li>
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>10GB Bandwidth</li>
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>15 Email Accounts</li>
+        <li class="highlight"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Unlimited Database</li>
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>4 Subdomains</li>
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>1 Parked Domain</li>
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>2 Websites</li>
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Free SSL</li>
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Softaculous</li>
+      </ul>
+      <button class="btn-choose">Choose this Plan</button>
+    </div>
+    <div class="plan-card fade-up" style="transition-delay:.16s">
+      <h3>Suprem</h3>
+      <p class="plan-desc">Full power for agencies and high-traffic websites.</p>
+      <div class="plan-price" data-monthly="7.00" data-yearly="5.60">$7.00 <span>Per month</span></div>
+      <ul class="plan-features">
+        <li class="highlight"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>2GB SSD</li>
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>10GB Bandwidth</li>
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>15 Email Accounts</li>
+        <li class="highlight"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Unlimited Database</li>
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>4 Subdomains</li>
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>1 Parked Domain</li>
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>2 Websites</li>
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Free SSL</li>
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Softaculous</li>
+      </ul>
+      <button class="btn-choose">Choose this Plan</button>
+    </div>
+  </div>
+
+  <div class="plan-cards" id="premiumPlans" style="display:none">
+    <div class="plan-card fade-up">
+      <h3>Business</h3>
+      <p class="plan-desc">Advanced tools for growing teams with dedicated resources and priority support.</p>
+      <div class="plan-price" data-monthly="12.00" data-yearly="9.60">$12.00 <span>Per month</span></div>
+      <button class="btn-choose">Choose this Plan</button>
+    </div>
+    <div class="plan-card fade-up" style="transition-delay:.08s">
+      <h3>Enterprise</h3>
+      <p class="plan-desc">Full-scale enterprise hosting with dedicated servers and an SLA guarantee.</p>
+      <div class="plan-price" data-monthly="24.00" data-yearly="19.20">$24.00 <span>Per month</span></div>
+      <button class="btn-choose">Choose this Plan</button>
+    </div>
+    <div class="plan-card fade-up" style="transition-delay:.16s">
+      <h3>Ultimate</h3>
+      <p class="plan-desc">The ultimate performance plan for high-traffic and mission-critical websites.</p>
+      <div class="plan-price" data-monthly="49.00" data-yearly="39.20">$49.00 <span>Per month</span></div>
+      <button class="btn-choose">Choose this Plan</button>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section class="testimonials">
+  <div class="testi-header fade-up">
+    <div class="big-quote">"</div>
+    <div class="testi-heading">
+      <h2>Real Stories from<br>Real Customers</h2>
+      <p>Get inspired by these stories.</p>
+    </div>
+  </div>
+
+  <div class="testi-grid">
+
+    <!-- Card 1 – CLI -->
+    <div class="testi-card fade-up">
+      <div class="testi-logo-row">
+        <div class="testi-logo-box">CLI</div>
+        <div class="testi-logo-sub">Crypto Learn Invest.</div>
+      </div>
+      <div class="testi-quote-icon">"</div>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit ut aliquam, purus sit amet luctus venenatis, lectus magna fringilla urna, porttitor rhoncus dolor purus non enim praesent elem</p>
+      <div class="testi-name">Floyd Miles</div>
+      <div class="testi-role">Vice President, CLI</div>
+    </div>
+
+    <!-- Card 2 – JPNL -->
+    <div class="testi-card fade-up" style="transition-delay:.1s">
+      <div class="testi-logo-row">
+        <div class="testi-logo-box">JPNL</div>
+      </div>
+      <div class="testi-quote-icon">"</div>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit ut aliquam, purus sit amet luctus venenatis, lectus magna fringilla urna, porttitor rhoncus dolor purus non enim praesent elem</p>
+      <div class="testi-name">Jane Cooper</div>
+      <div class="testi-role">CEO, JPNL</div>
+    </div>
+
+    <!-- Card 3 – LeaveOn Branding -->
+    <div class="testi-card fade-up" style="transition-delay:.05s">
+      <div class="testi-logo-row">
+        <svg viewBox="0 0 130 22" style="max-height:20px;width:auto">
+          <text y="17" font-family="'DM Sans',sans-serif" font-size="13" font-weight="600" fill="#555">
+            <tspan fill="#c8102e">&#9670;</tspan> LeaveOn Branding
+          </text>
+        </svg>
+      </div>
+      <div class="testi-quote-icon">"</div>
+      <p>LemonWares saved our time in Hosting my company page.</p>
+      <div class="testi-name">Kristin Watson</div>
+      <div class="testi-role">Co-Founder, LeaveOn Branding</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── CLIENTS ── -->
+<section class="clients fade-up">
+  <div class="clients-left">
+    <h2>We serve over 100 Nigerian Websites</h2>
+    <p>Connect LemonWares with your favourite tools that you use daily and keep things on track.</p>
+  </div>
+  <div class="clients-logos">
+
+    <!-- JPNL -->
+    <div class="client-logo" title="JPNL">
+      <svg viewBox="0 0 72 28" xmlns="http://www.w3.org/2000/svg">
+        <rect x="1" y="1" width="70" height="26" rx="3" fill="none" stroke="#333" stroke-width="1.5"/>
+        <text x="50%" y="19" text-anchor="middle" font-family="'Syne',sans-serif" font-weight="800" font-size="13" fill="#111">JPNL</text>
+      </svg>
+    </div>
+
+    <!-- Komine Scents -->
+    <div class="client-logo" title="Komine Scents">
+      <svg viewBox="0 0 100 28" xmlns="http://www.w3.org/2000/svg">
+        <text x="50%" y="20" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#333">Komine Scents</text>
+      </svg>
+    </div>
+
+    <!-- Nadine Ghada -->
+    <div class="client-logo" title="Nadine Ghaida">
+      <svg viewBox="0 0 100 28" xmlns="http://www.w3.org/2000/svg">
+        <text x="50%" y="20" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="11" fill="#888" letter-spacing="1">NADINE GHAIDA</text>
+      </svg>
+    </div>
+
+    <!-- LeaveOn Branding -->
+    <div class="client-logo" title="LeaveOn Branding">
+      <svg viewBox="0 0 110 28" xmlns="http://www.w3.org/2000/svg">
+        <text x="6" y="19" font-family="'DM Sans',sans-serif" font-size="12" font-weight="600" fill="#555">
+          <tspan fill="#c8102e">◆ </tspan>LeaveOn Branding
+        </text>
+      </svg>
+    </div>
+
+    <!-- Jrang Glasses -->
+    <div class="client-logo" title="Jrang Glasses">
+      <svg viewBox="0 0 100 28" xmlns="http://www.w3.org/2000/svg">
+        <text x="50%" y="20" text-anchor="middle" font-family="'DM Sans',sans-serif" font-weight="700" font-size="13" fill="#111">JRANG<tspan fill="#c8102e">O</tspan>GLASSES</text>
+      </svg>
+    </div>
+
+    <!-- CLI -->
+    <div class="client-logo" title="Crypto Learn Invest">
+      <svg viewBox="0 0 72 28" xmlns="http://www.w3.org/2000/svg">
+        <text x="50%" y="18" text-anchor="middle" font-family="'Syne',sans-serif" font-weight="800" font-size="18" fill="#111">CLI</text>
+        <text x="50%" y="26" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="7" fill="#888">Crypto Learn Invest.</text>
+      </svg>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── CTA BANNER ── -->
+<div class="cta-banner fade-up">
+  <div class="cta-tri cta-tri-tl"></div>
+  <div class="cta-tri cta-tri-tr"></div>
+  <div class="cta-tri cta-tri-br"></div>
+  <div class="cta-tri cta-tri-bl"></div>
+  <h2>We're here to make your<br>website awesome.</h2>
+  <button class="btn-whatsapp" onclick="window.open('https://wa.me/2349067322844','_blank')">
+    <!-- WhatsApp icon -->
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+      <path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.561 4.14 1.535 5.874L.057 23.882a.5.5 0 00.611.611l6.008-1.478A11.954 11.954 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.821 9.821 0 01-5.007-1.374l-.36-.214-3.724.916.932-3.603-.235-.371A9.821 9.821 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/>
+    </svg>
+    Get in touch with us
+  </button>
+</div>
+
+<script>
+  // Scroll fade-up
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
+
+  // Service tabs
+  document.querySelectorAll('.service-tabs span').forEach(t => {
+    t.addEventListener('click', () => {
+      document.querySelectorAll('.service-tabs span').forEach(x => x.classList.remove('active'));
+      t.classList.add('active');
+    });
+  });
+
+  // Billing toggle
+  const tog = document.getElementById('billingToggle');
+  function updatePrices() {
+    const yearly = tog.checked;
+    document.querySelectorAll('.plan-price').forEach(el => {
+      const p = yearly ? parseFloat(el.dataset.yearly) : parseFloat(el.dataset.monthly);
+      el.innerHTML = `$${p.toFixed(2)} <span>Per month</span>`;
+    });
+  }
+  tog.addEventListener('change', updatePrices);
+
+  // Plan tabs
+  document.querySelectorAll('.plan-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.plan-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const w = tab.dataset.tab;
+      document.getElementById('basicPlans').style.display = w === 'basic' ? 'grid' : 'none';
+      document.getElementById('premiumPlans').style.display = w === 'premium' ? 'grid' : 'none';
+    });
+  });
+</script>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-top">
+
+    <!-- Brand -->
+    <div class="footer-brand">
+      <a class="footer-logo" href="#">
+        <svg class="footer-logo-icon" viewBox="0 0 54 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Lemon/leaf outline -->
+          <path d="M10 38 Q4 24 14 12 Q24 2 36 8 Q48 14 44 28 Q40 42 26 44 Q14 46 10 38Z"
+                fill="rgba(255,255,255,0.12)" stroke="#fff" stroke-width="1.5"/>
+          <!-- Triple speed-stripe mark -->
+          <path d="M16 28 Q22 22 34 24" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M14 34 Q22 28 36 30" stroke="#fff" stroke-width="3.2" stroke-linecap="round" opacity=".7"/>
+          <path d="M18 22 Q24 17 33 19" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".45"/>
+          <!-- Accent dot -->
+          <circle cx="38" cy="13" r="2.8" fill="#fff" opacity=".55"/>
+        </svg>
+        <span class="footer-logo-label">LemonWares</span>
+      </a>
+      <p class="footer-desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit ut aliquam, purus sit amet luctus venenatis, lectus magna fringilla urna, porttitor rhoncus dolor purus non enim praesent elem</p>
+    </div>
+
+    <!-- Service -->
+    <div class="footer-col">
+      <h4>Service</h4>
+      <ul>
+        <li><a href="#">Domain</a></li>
+        <li><a href="#">Shared Hosting</a></li>
+        <li><a href="#">Cloud Hosting</a></li>
+        <li><a href="#">Private Hosting</a></li>
+      </ul>
+    </div>
+
+    <!-- Hosting -->
+    <div class="footer-col">
+      <h4>Hosting</h4>
+      <ul>
+        <li><a href="#">Cheap Hosting</a></li>
+        <li><a href="#">Hosting Wordpress</a></li>
+        <li><a href="#">Email Hosting</a></li>
+        <li><a href="#">Hosting Unlimited</a></li>
+      </ul>
+    </div>
+
+    <!-- Company -->
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Career</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+
+    <!-- Help -->
+    <div class="footer-col">
+      <h4>Help</h4>
+      <ul>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Help support</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    Built by Jeremiah with <span class="heart">&#9829;</span> in Lagos.&nbsp; Copyright 2021
+  </div>
+</footer>
+
+</body>
+</html>
